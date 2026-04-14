@@ -13,6 +13,14 @@ To provide a dynamic search experience, the filter system follows this flow:
 1. **Selection**: When a user clicks an option in the filter UI, Miru calls `createFilter(filter)` with the currently selected values. This allows you to dynamically change the *next* set of filter options based on previous choices (e.g., selecting a Category might fetch then update the Tags list).
 2. **Execution**: When the user finally presses the **Search** button, your `search(kw, page, filter)` function is called. The `filter` parameter will contain all the selections currently active in the UI.
 
+## Watch & Mirror Lifecycle
+
+For **API V2**, the process of playing a video or viewing content follows a two-step resolution:
+1. **Initial Resolution**: When a user clicks to watch an episode or chapter, Miru calls `watch(url)`. This function can return a direct stream/content URL or a structured list of `mirrors`.
+2. **Final Resolution**: Miru then calls `mirror(url)` to get the final playable stream link. 
+   - **Default Behavior**: If you do not override the `mirror()` function, the built-in runtime simply returns the `url` passed to it.
+   - **Custom Logic**: If your `watch()` function returns mirrors, the `mirror()` function is your chance to resolve those mirrors into a final stream (e.g., executing a second scraping step or solving a challenge).
+
 ## Core Interface
 
 To implement a V2 extension, you define the following global async functions in your `.js` file.
