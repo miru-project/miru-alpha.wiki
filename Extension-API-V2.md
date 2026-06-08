@@ -195,6 +195,8 @@ Instead of a direct URL, you can return mirrors to let the user select the sourc
 }
 ```
 
+> [!Note]
+> For the relationship of `EpisodeList` and `Episode` in `watch` can be view as different video source with list of episode, while `mirror` can be view as video resolution list after obtain the video link.
 ### 7. `mirror(url)`
 Resolves the final playable URL from a mirror link selected by the user.
 - **url**: `string` - The URL of the selected mirror.
